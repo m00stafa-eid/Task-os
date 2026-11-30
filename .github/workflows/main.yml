@@ -15,7 +15,7 @@ jobs:
         run: echo "${{ secrets.DOCKERPASSWORD }}" | docker login -u "${{ secrets.DOCKERNAME }}" --password-stdin
 
       - name: Build image
-        run: docker build -t ${{ secrets.DOCKER_USERNAME }}/New folder:latest .
+        run: docker build -t ${{ secrets.DOCKERPASSWORD}}/New folder:latest .
 
       - name: Push to Docker Hub
-        run: docker push ${{ secrets.DOCKER_USERNAME }}/New folder:latest
+        run: docker push ${{ secrets.DOCKERNAME }}/New folder:latest
