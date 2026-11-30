@@ -2,7 +2,7 @@ name: Build and Push Docker Image
 
 on:
   push:
-    branches: [ "main","master" ]
+    branches: [ "main", "master" ]
 
 jobs:
   docker:
@@ -15,7 +15,7 @@ jobs:
         run: echo "${{ secrets.DOCKERPASSWORD }}" | docker login -u "${{ secrets.DOCKERNAME }}" --password-stdin
 
       - name: Build image
-        run: docker build -t ${{ secrets.DOCKERPASSWORD}}/New folder:latest .
+        run: docker build -t ${{ secrets.DOCKERNAME }}/task-os:latest .
 
       - name: Push to Docker Hub
-        run: docker push ${{ secrets.DOCKERNAME }}/New folder:latest
+        run: docker push ${{ secrets.DOCKERNAME }}/task-os:latest
